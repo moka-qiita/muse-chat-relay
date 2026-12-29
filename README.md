@@ -50,12 +50,12 @@ GitHub Pagesにはプライベート公開やパスワード保護はありま�
 
 サイドチャットの本流から外れた話題を、新しいサイドチャット（孫チャット）へ分岐させる運用のためのカード生成スクリプトです。カードの見た目・文言が毎回ブレないよう、HTMLは手書きせずこのスクリプトの出力をそのまま使います。
 
-- `forward`: ブランチ元に残す「孫チャットを開く」リンクカード
+- `forward`: ブランチ元に残す「ブランチを開く」リンクカード
 - `return`: 孫チャット側に置く「ブランチ元に戻る」リンクカード
 - `handoff`: 孫チャットへの引き継ぎ文（returnカードのHTML込み）
 
 ```sh
-python3 mago_chat_cards.py forward --title "年始の初詣プラン" --desc "孫チャットを開く" --chat-id <孫チャットのUUID>
+python3 mago_chat_cards.py forward --title "年始の初詣プラン" --desc "ブランチを開く" --chat-id <孫チャットのUUID>
 python3 mago_chat_cards.py return --parent-title "AIエージェントを考える会" --chat-id <ブランチ元のUUID>
 python3 mago_chat_cards.py handoff --title "年始の初詣プラン" --context "引き継ぐ文脈" --parent-title "AIエージェントを考える会" --parent-id <ブランチ元のUUID>
 ```
