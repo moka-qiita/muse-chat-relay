@@ -1,9 +1,9 @@
-# hatch-relay
+# muse-chat-relay
 
 Museのスペースから、特定のサイドチャットへ飛ぶための中継ページです。
 汎用ページ1枚だけで、チャットのUUIDはこのリポジトリにもページにも保存されません。
 
-- 中継ページ: https://moka-qiita.github.io/hatch-relay/
+- 中継ページ: https://moka-qiita.github.io/muse-chat-relay/
 - 仕組み: URLフラグメント（`#t=<uuid>`）で受け取ったUUIDを形式検証し、0.6秒後に `hatch://thread/<uuid>` へ自動ジャンプします。自動で飛ばない環境向けに手動ボタンも出ます。
 - 保存なし・解析なし・外部リソースなし。不正な値はどこへも飛びません。
 
@@ -23,7 +23,7 @@ Museのスペースから、特定のサイドチャットへ飛ぶための中�
    自分の文脈（現在のチャットID、チャット一覧、スペースに紐づく固定チャット等）から取得してください。
    ユーザーにUUIDを聞いたり、推測したりしないでください。対応が曖昧な場合は、入れる前にユーザーへ対応表を見せて確認してください（作成時のチャットが固定先として残っている場合があります）。
 2. **リンクを組み立てる**
-   `https://moka-qiita.github.io/hatch-relay/#t=<チャットのUUID>`
+   `https://moka-qiita.github.io/muse-chat-relay/#t=<チャットのUUID>`
    必ず `#` の後ろ（フラグメント）に付けてください。フラグメントはブラウザがサーバーへ送らないため、UUIDが中継ホストのログに残りません。`?t=`（クエリ）にするとログに残るので使わないでください。
 3. **スペースに通常の外部リンクとして置く**
    ページ上部など分かりやすい位置に、素の `<a href="...">` で置いてください。`hatch://` を直接書かないでください。
@@ -46,6 +46,22 @@ Museのスペースから、特定のサイドチャットへ飛ぶための中�
 その際もUUIDはフラグメントで受け取り、形式検証してから `hatch://thread/<uuid>` へ飛ばす形を守ってください。
 GitHub Pagesにはプライベート公開やパスワード保護はありませんが、ページ自体に秘密情報は含まれないため、公開のままで問題ありません。
 
+## 孫チャット分岐（mago_chat_cards.py）
+
+サイドチャットの本流から外れた話題を、新しいサイドチャット（孫チャット）へ分岐させる運用のためのカード生成スクリプトです。カードの見た目・文言が毎回ブレないよう、HTMLは手書きせずこのスクリプトの出力をそのまま使います。
+
+- `forward`: ブランチ元に残す「孫チャットを開く」リンクカード
+- `return`: 孫チャット側に置く「ブランチ元に戻る」リンクカード
+- `handoff`: 孫チャットへの引き継ぎ文（returnカードのHTML込み）
+
+```sh
+python3 mago_chat_cards.py forward --title "年始の初詣プラン" --desc "孫チャットを開く" --chat-id <孫チャットのUUID>
+python3 mago_chat_cards.py return --parent-title "AIエージェントを考える会" --chat-id <ブランチ元のUUID>
+python3 mago_chat_cards.py handoff --title "年始の初詣プラン" --context "引き継ぐ文脈" --parent-title "AIエージェントを考える会" --parent-id <ブランチ元のUUID>
+```
+
+中継URLは既定でこのリポジトリのGitHub Pagesを指します。自前の中継を使う場合は `--relay "https://example.com/relay/#t="` のように差し替えてください。UUIDは形式検証され、不正な値では止まります。
+
 ## English summary
 
 Generic relay page: validates a chat UUID passed in the URL fragment
@@ -53,6 +69,6 @@ Generic relay page: validates a chat UUID passed in the URL fragment
 `hatch://thread/<uuid>` after 0.6s, with a manual fallback button.
 Use it to link from a Muse space (where `hatch://` links do not fire
 inside the embedded frame) to a specific side chat: put a normal external
-https anchor to `https://moka-qiita.github.io/hatch-relay/#t=<uuid>` in the
+https anchor to `https://moka-qiita.github.io/muse-chat-relay/#t=<uuid>` in the
 space. Never put the UUID in a query string, a public repo, or a shared space.
 No storage, no analytics, no external resources. Invalid values go nowhere.
