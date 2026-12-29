@@ -46,18 +46,18 @@ Museのスペースから、特定のサイドチャットへ飛ぶための中�
 その際もUUIDはフラグメントで受け取り、形式検証してから `hatch://thread/<uuid>` へ飛ばす形を守ってください。
 GitHub Pagesにはプライベート公開やパスワード保護はありませんが、ページ自体に秘密情報は含まれないため、公開のままで問題ありません。
 
-## 孫チャット分岐（mago_chat_cards.py）
+## ブランチ分岐（branch_cards.py）
 
-サイドチャットの本流から外れた話題を、新しいサイドチャット（孫チャット）へ分岐させる運用のためのカード生成スクリプトです。カードの見た目・文言が毎回ブレないよう、HTMLは手書きせずこのスクリプトの出力をそのまま使います。
+サイドチャットの本流から外れた話題を、新しいサイドチャット（ブランチ）へ分岐させる運用のためのカード生成スクリプトです。カードの見た目・文言が毎回ブレないよう、HTMLは手書きせずこのスクリプトの出力をそのまま使います。
 
 - `forward`: ブランチ元に残す「ブランチを開く」リンクカード
-- `return`: 孫チャット側に置く「ブランチ元に戻る」リンクカード
-- `handoff`: 孫チャットへの引き継ぎ文（returnカードのHTML込み）
+- `return`: ブランチ側に置く「ブランチ元に戻る」リンクカード
+- `handoff`: ブランチへの引き継ぎ文（returnカードのHTML込み）
 
 ```sh
-python3 mago_chat_cards.py forward --title "年始の初詣プラン" --desc "ブランチを開く" --chat-id <孫チャットのUUID>
-python3 mago_chat_cards.py return --parent-title "AIエージェントを考える会" --chat-id <ブランチ元のUUID>
-python3 mago_chat_cards.py handoff --title "年始の初詣プラン" --context "引き継ぐ文脈" --parent-title "AIエージェントを考える会" --parent-id <ブランチ元のUUID>
+python3 branch_cards.py forward --title "年始の初詣プラン" --desc "ブランチを開く" --chat-id <ブランチのUUID>
+python3 branch_cards.py return --parent-title "AIエージェントを考える会" --chat-id <ブランチ元のUUID>
+python3 branch_cards.py handoff --title "年始の初詣プラン" --context "引き継ぐ文脈" --parent-title "AIエージェントを考える会" --parent-id <ブランチ元のUUID>
 ```
 
 中継URLは既定でこのリポジトリのGitHub Pagesを指します。自前の中継を使う場合は `--relay "https://example.com/relay/#t="` のように差し替えてください。UUIDは形式検証され、不正な値では止まります。
